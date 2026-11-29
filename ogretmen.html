@@ -56,7 +56,7 @@
 <li style="--habit:#7a4f9e"><strong>K · Kapanışta: ders çıkarmak</strong>Yazılı kâğıtlarını dağıtınca notu değil, bir yanlışın nedenini yazmalarını isteyin.</li></ul>
 <h3 class="group-title">KAYA · Öğrendiğini akılda tutmak</h3><ul class="ideas">
 <li style="--habit:#a8551b"><strong>K · Karıştır: soruları karışık çözmek</strong>Alıştırma kâğıdına farklı konulardan soruları karışık sırayla koyun.</li>
-<li style="--habit:#3d62a8"><strong>A · Aklından söyle: kitabı kapatıp hatırlamak</strong>Dersin son beş dakikasında defterleri kapattırıp öğrenilenleri hatırlatın.</li>
+<li style="--habit:#c0392b"><strong>A · Aklından söyle: kitabı kapatıp hatırlamak</strong>Dersin son beş dakikasında defterleri kapattırıp öğrenilenleri hatırlatın.</li>
 <li style="--habit:#4f7228"><strong>Y · Yay: çalışmayı günlere yaymak</strong>Bir konuyu bir hafta sonra ve bir ay sonra iki kısa soruyla yeniden sorun.</li>
 <li style="--habit:#9b3f6f"><strong>A · Anlat: kendi cümleleriyle anlatmak</strong>Öğrencilerden konuyu sıra arkadaşına iki cümleyle anlatmalarını isteyin.</li></ul></article>
 <article class="card"><h3>Sonuçlara özenle yaklaşın</h3><ul class="ethics"><li>Sonuçlar not ya da tanı değildir.</li><li>Öğrencileri gruplamak, bireysel sonuçlarını sınıfta açıklamak veya birbirleriyle karşılaştırmak için kullanılmaz.</li><li>Öğrenci girişte, velisiyle kısa bilgiyi okuduğunu işaretler. Okulunuzun veli bilgilendirme ve izin sürecini ayrıca yürütün.</li><li>4–6 hafta sonra test tekrarlanıp değişim konuşulabilir.</li></ul></article>
@@ -73,7 +73,7 @@ const HABITS = [
   {id:'M',letter:'A',color:'#3d62a8',label:'Arada: durup kontrol etmek',tip:"Bir alıştırmanın ortasında 'kalemleri bırakın' deyin ve 'Buraya kadar ne anladık?' diye sorun."},
   {id:'E',letter:'K',color:'#7a4f9e',label:'Kapanışta: ders çıkarmak',tip:'Yazılı kâğıtlarını dağıtınca notu değil, bir yanlışın nedenini yazmalarını isteyin.'},
   {id:'T3',letter:'K',color:'#a8551b',label:'Karıştır: soruları karışık çözmek',tip:'Alıştırma kâğıdına farklı konulardan soruları karışık sırayla koyun.'},
-  {id:'T1',letter:'A',color:'#3d62a8',label:'Aklından söyle: kitabı kapatıp hatırlamak',tip:'Dersin son beş dakikasında defterleri kapattırıp öğrenilenleri hatırlatın.'},
+  {id:'T1',letter:'A',color:'#c0392b',label:'Aklından söyle: kitabı kapatıp hatırlamak',tip:'Dersin son beş dakikasında defterleri kapattırıp öğrenilenleri hatırlatın.'},
   {id:'T2',letter:'Y',color:'#4f7228',label:'Yay: çalışmayı günlere yaymak',tip:'Bir konuyu bir hafta sonra ve bir ay sonra iki kısa soruyla yeniden sorun.'},
   {id:'T4',letter:'A',color:'#9b3f6f',label:'Anlat: kendi cümleleriyle anlatmak',tip:'Öğrencilerden konuyu sıra arkadaşına iki cümleyle anlatmalarını isteyin.'}
 ];
@@ -94,7 +94,7 @@ function summarizeCodes(input) {
     if (result.error) invalid.push({line:index+1,error:result.error});
     else {valid.push(result);seen.set(result.code,(seen.get(result.code)||0)+1);}
   });
-  const counts=HABITS.map((_,i) => valid.reduce((acc,item) => {const score=item.scores[i];acc[score>=9?0:score>=4?1:2]++;return acc;},[0,0,0]));
+  const counts=HABITS.map((_,i) => valid.reduce((acc,item) => {const score=item.scores[i];acc[score>=8?0:score>=5?1:2]++;return acc;},[0,0,0]));
   const duplicateEntries=[...seen.values()].reduce((sum,n)=>sum+Math.max(0,n-1),0);
   return {valid,invalid,counts,duplicateEntries};
 }
